@@ -747,3 +747,55 @@
   }
 
 }
+
+/* Announcements: square slider so banners fill it without stretching */
+.announcementscarousel .carousel-item {
+  position: relative;
+  overflow: hidden;
+  background-color: #EEECEF;
+  background-size: 0 0;
+}
+/* Blurred copy of the banner fills any side gaps on non-square posters */
+.announcementscarousel .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background-image: inherit;
+  background-position: center;
+  background-size: cover;
+  filter: blur(18px) brightness(0.95);
+}
+.carimg2 {
+  position: relative;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+@media only screen and (min-width: 1023px) {
+  .announcementscarousel {
+    width: 550px;
+    height: 550px;
+  }
+  .carimg2 {
+    width: 550px;
+    height: 550px;
+  }
+  .calendercontainer {
+    height: 613px;
+  }
+}
+
+@media only screen and (max-width: 1023px) {
+  .announcementscarousel {
+    height: auto;
+    width: 100%;
+    max-width: 550px;
+  }
+  .carimg2 {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
